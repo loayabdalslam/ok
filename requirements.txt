@@ -1,0 +1,22 @@
+# OK Runtime - Requirements
+
+# Core dependencies (required)
+numpy>=1.24
+
+# Recommended (for full functionality)
+psutil>=5.9
+sentencepiece>=0.1.99
+rich>=13.0
+flask>=2.3
+
+# GPU support (optional, platform-specific)
+# mlx>=0.6  # macOS Metal (uncomment if on macOS)
+# cupy-cuda12x>=12.0  # NVIDIA CUDA (uncomment if you have NVIDIA GPU)
+
+# Development (optional)
+# pytest>=7.0
+# pytest-cov>=4.0
+# black>=23.0
+# ruff>=0.1
+# mypy>=1.0
+# matplotlib>=3.7

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ok-runtime"
+version = "0.1.0"
+description = "Lightweight local LLM inference for old laptops (4GB/8GB/16GB RAM)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "OK Runtime Team", email = "ok-runtime@example.com"},
+]
+keywords = ["llm", "inference", "local", "laptop", "moe", "flash-inference"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+full = [
+    "psutil>=5.9",
+    "sentencepiece>=0.1.99",
+    "rich>=13.0",
+    "flask>=2.3",
+    "matplotlib>=3.7",
+]
+gpu = [
+    "mlx>=0.6; sys_platform == 'darwin'",
+    "cupy-cuda12x>=12.0; sys_platform != 'darwin'",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+tau = "ok.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/ok-runtime"
+Repository = "https://github.com/your-org/ok-runtime"
+Issues = "https://github.com/your-org/ok-runtime/issues"
+
+[tool.setuptools]
+packages = ["ok"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
